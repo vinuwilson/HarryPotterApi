@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "HarryPotterApi"
 include(":app")
- 
+include(":characterlist")
