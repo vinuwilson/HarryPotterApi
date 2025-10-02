@@ -1,5 +1,6 @@
 package com.vinu.characterlist
 
+import com.vinu.characterlist.data.database.LocalCharacterListRepository
 import com.vinu.characterlist.data.dto.CharactersDto
 import com.vinu.characterlist.data.repository.CharacterListRepositoryImp
 import com.vinu.characterlist.data.repository.CharacterListService
@@ -20,6 +21,7 @@ class CharacterListRepositoryShould : BaseUnitTest() {
     private lateinit var repository: CharacterListRepository
     private val service: CharacterListService = mock()
     private val mapper: CharacterMapper = mock()
+    private val localRepository: LocalCharacterListRepository = mock()
     private val charactersDto: List<CharactersDto> = mock()
     private val characters: List<Characters> = mock()
     private val expected = Result.success(characters)
@@ -59,7 +61,7 @@ class CharacterListRepositoryShould : BaseUnitTest() {
 
         whenever(mapper.invoke(charactersDto)).thenReturn(characters)
 
-        repository = CharacterListRepositoryImp(service, mapper)
+        repository = CharacterListRepositoryImp(service, mapper, localRepository)
     }
 
     private suspend fun mockFailureCase() {
@@ -68,7 +70,7 @@ class CharacterListRepositoryShould : BaseUnitTest() {
             Result.failure(RuntimeException("Something went wrong"))
         )
 
-        repository = CharacterListRepositoryImp(service, mapper)
+        repository = CharacterListRepositoryImp(service, mapper, localRepository)
     }
 
 }

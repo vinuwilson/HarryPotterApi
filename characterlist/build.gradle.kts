@@ -61,6 +61,11 @@ dependencies {
     //Icons
     implementation (libs.androidx.material.icons.extended)
 
+    //Room
+    implementation (libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    implementation (libs.androidx.room.ktx)
+
     testImplementation(libs.junit)
     testImplementation(libs.mockito.kotlin)
     testImplementation(libs.androidx.core.testing)

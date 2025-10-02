@@ -1,7 +1,10 @@
 package com.vinu.characterlist.data.dto
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import com.vinu.characterlist.domain.model.Characters
 
+@Entity(tableName = "character_tbl")
 data class CharactersDto(
     val actor: String = "",
     val alive: Boolean = false,
@@ -15,6 +18,7 @@ data class CharactersDto(
     val hogwartsStaff: Boolean = false,
     val hogwartsStudent: Boolean = false,
     val house: String = "",
+    @PrimaryKey(autoGenerate = false)
     val id: String = "",
     val image: String = "",
     val name: String = "",
