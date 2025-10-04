@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,8 +36,17 @@ fun DetailsInfoSection(
         contentAlignment = Alignment.Center
     ) {
         Column {
-            character.toDetails().forEach { detail ->
+            val lastIndex = character.toDetails().lastIndex
+            character.toDetails().forEachIndexed { index, detail ->
                 DetailsRow(detail)
+
+                if (index < lastIndex) {
+                    HorizontalDivider(
+                        thickness = AppDimens.dividerThickness,
+                        modifier = Modifier
+                            .padding(horizontal = AppDimens.mediumPadding)
+                    )
+                }
             }
         }
     }
@@ -63,14 +73,14 @@ private fun Characters.toDetails(): List<Detail> = listOf(
 
 data class Detail(val title: String, val value: String?)
 
-fun Boolean.toYesNo(): String? = if(this) "Yes" else "No"
+fun Boolean.toYesNo(): String? = if (this) "Yes" else "No"
 
 @Composable
 fun DetailsRow(detail: Detail) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(AppDimens.mediumPadding),
+            .padding(AppDimens.largePadding),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(

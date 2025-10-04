@@ -2,6 +2,7 @@ package com.vinu.characterlist.presenter
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.vinu.characterlist.domain.model.Characters
 import com.vinu.characterlist.domain.usecase.GetCharacterList
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,5 +40,13 @@ class CharacterListViewModel @Inject constructor(
             }
         }
     }
+
+    fun onSearch(searchQuery: String): List<Characters> =
+        _characterList.value.characterList?.let {
+            it.filter { character ->
+                character.actor.contains(searchQuery, ignoreCase = true) ||
+                        character.name.contains(searchQuery, ignoreCase = true)
+            }
+        } ?: emptyList()
 
 }

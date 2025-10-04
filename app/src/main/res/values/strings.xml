@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">HarryPotterApi</string>
+    <string name="bottom_title_characters">Characters</string>
 </resources>

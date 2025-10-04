@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,7 +42,7 @@ fun SingleCharacter(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(AppDimens.smallPadding)
+            .padding(AppDimens.mediumPadding)
             .clickable {
                 showDetailScreen = !showDetailScreen
             },
@@ -57,6 +58,7 @@ fun SingleCharacter(
             CoilImage(
                 imageUri = character.image,
                 modifier = Modifier
+                    .padding(AppDimens.smallPadding)
                     .clip(CircleShape)
                     .size(AppDimens.listImageSize)
                     .border(
@@ -64,6 +66,7 @@ fun SingleCharacter(
                         color = HouseColor.fromName(character.house),
                         shape = CircleShape
                     ),
+                contentScale = ContentScale.FillBounds,
                 contentDescription = character.name
             )
 

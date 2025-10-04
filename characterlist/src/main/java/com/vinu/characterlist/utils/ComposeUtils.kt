@@ -2,7 +2,6 @@ package com.vinu.characterlist.utils
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -34,15 +33,17 @@ fun CoilImage(
     modifier: Modifier = Modifier,
     imageUri: String?,
     placeholder: Int = R.drawable.placeholder,
-    contentDescription : String = stringResource(R.string.content_description)
+    contentDescription : String? = null,
+    contentScale: ContentScale = ContentScale.Fit
 ) {
     val context = LocalContext.current
+    val desc = contentDescription ?: stringResource(R.string.content_description)
 
     if (imageUri.isNullOrEmpty()) {
         Image(
             painter = painterResource(id = placeholder),
-            contentDescription = contentDescription,
-            contentScale = ContentScale.Crop,
+            contentDescription = desc,
+            contentScale = contentScale,
             modifier = modifier
         )
 
@@ -52,12 +53,11 @@ fun CoilImage(
                 .data(imageUri)
                 .crossfade(true)
                 .build(),
-            contentDescription = contentDescription,
+            contentDescription = desc,
             error = painterResource(id = placeholder),
-            contentScale = ContentScale.Crop,
+            contentScale = contentScale,
             placeholder = painterResource(placeholder),
             modifier = modifier
-                .fillMaxSize()
         )
     }
 }

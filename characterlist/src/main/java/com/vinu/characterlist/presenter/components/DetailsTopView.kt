@@ -66,7 +66,7 @@ fun DetailsTopView(
             Text(
                 text = character.name,
                 fontWeight = FontWeight.Bold,
-                fontSize = AppDimens.largeFontSize,
+                fontSize = AppDimens.extraLargeFontSize,
                 color = MaterialTheme.colorScheme.onSurface
             )
 
