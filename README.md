@@ -47,11 +47,15 @@ A sample app to showcase the Harry Potter API, built in Kotlin using Jetpack Com
 
 ## Snapshots
 
-![Screenshot-1]
+<img width="1080" height="2340" alt="Screenshot1" src="https://github.com/user-attachments/assets/b48c0e9d-f315-48f1-a6a4-793be760cd86" />
 
-![Screenshot-2]
+<img width="1080" height="2340" alt="Screenshot2" src="https://github.com/user-attachments/assets/b9d22e2d-be3d-486d-9224-17b8513eaf1a" />
 
-![Screenshot-3]
+<img width="1080" height="2340" alt="Screenshot3" src="https://github.com/user-attachments/assets/ff71489c-940f-4009-9f59-6407a50f8084" />
+
+<img width="1080" height="2340" alt="Screenshot4" src="https://github.com/user-attachments/assets/f1e1b519-d5f6-4687-8323-0bc084153403" />
+
+
 
 
 
